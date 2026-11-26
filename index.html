@@ -1,0 +1,193 @@
+import readline from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
+
+const perguntas = [
+  {
+    texto:
+      "\nQual lendário feiticeiro unicórnio criou o feitiço que transformou Twilight em Alicórnio? ",
+    respostasAceitas: [
+      "star swirl",
+      "star swirl, o barbudo",
+      "star swirl o barbudo",
+    ],
+  },
+  {
+    texto:
+      "\nQual manobra aérea lendária Rainbow Dash realizou quando era potra? ",
+    respostasAceitas: [
+      "explosão sônica do arco-íris",
+      "explosao sonica do arco-iris",
+      "sonic rainboom",
+    ],
+  },
+  {
+    texto:
+      "\nQual vilã metamorfa assumiu a identidade da Princesa Cadance no casamento real? ",
+    respostasAceitas: ["rainha chrysalis", "chrysalis"],
+  },
+  {
+    texto:
+      "\nQual é o nome do quarteto vocal a cappella do qual Big Mac faz parte? ",
+    respostasAceitas: [
+      "os pôneis tonais",
+      "pôneis tonais",
+      "poneis tonais",
+    ],
+  },
+  {
+    texto:
+      "\nEm que tipo de fazenda Pinkie Pie cresceu antes de ir para Ponyville? ",
+    respostasAceitas: ["fazenda de pedras", "pedras"],
+  },
+  {
+    texto: "\nQual é o nome do coelhinho de estimação da Fluttershy? ",
+    respostasAceitas: ["angel"],
+  },
+  {
+    texto:
+      "\nQual é o nome da boutique de moda que Rarity administra em Ponyville? ",
+    respostasAceitas: ["boutique carrossel", "carrossel"],
+  },
+  {
+    texto:
+      "\nQuem é a irmã mais nova da Princesa Celestia que cuida da Lua? ",
+    respostasAceitas: ["princesa luna", "luna"],
+  },
+  {
+    texto:
+      "\nComo se chama o clube de Apple Bloom, Sweetie Belle e Scootaloo? ",
+    respostasAceitas: [
+      "pretendentes à cutie mark",
+      "pretendentes a cutie mark",
+      "cutie mark crusaders",
+    ],
+  },
+  {
+    texto:
+      "\nQual criatura draconequus representa o espírito do caos em Equestria? ",
+    respostasAceitas: ["discórdia", "discordia", "discord"],
+  },
+  {
+    texto:
+      "\nEm Equestria Girls, qual ex-aluna de Celestia rouba a coroa de Twilight? ",
+    respostasAceitas: ["sunset shimmer", "sunset"],
+  },
+  {
+    texto:
+      "\nQual é o nome da banda musical das garotas de Canterlot High? ",
+    respostasAceitas: ["as rainbooms", "rainbooms"],
+  },
+  {
+    texto:
+      "\nQual é o nome do trio de sereias vilãs em Rainbow Rocks? ",
+    respostasAceitas: ["as dazzlings", "dazzlings"],
+  },
+  {
+    texto:
+      "\nQual é o nome da escola rival de Canterlot High nos Jogos da Amizade? ",
+    respostasAceitas: ["crystal prep", "academia crystal prep"],
+  },
+  {
+    texto:
+      "\nEm Equestria Girls: A Lenda de Everfree, o que as garotas ganham na caverna mágica? ",
+    respostasAceitas: ["superpoderes", "poderes", "geodos"],
+  },
+  {
+    texto:
+      "\nQual antigo tirano unicórnio escravizou o Império do Cristal? ",
+    respostasAceitas: ["rei sombra", "sombra"],
+  },
+  {
+    texto:
+      "\nQual unicórnio alterou o passado para impedir a Explosão Sônica do Arco-Íris? ",
+    respostasAceitas: ["starlight glimmer", "starlight"],
+  },
+  {
+    texto:
+      "\nQual é o nome da filha da Princesa Cadance e de Shining Armor? ",
+    respostasAceitas: ["flurry heart", "princesa flurry heart"],
+  },
+  {
+    texto:
+      "\nQual é o nome da tartaruga de estimação de Rainbow Dash? ",
+    respostasAceitas: ["tank"],
+  },
+  {
+    texto:
+      "\nQual artefato mágico corrompeu Trixie Lulamoon durante seu duelo com Twilight? ",
+    respostasAceitas: ["amuleto do alicórnio", "amuleto do alicornio"],
+  },
+  {
+    texto:
+      "\nQuem se tornou a Senhora dos Dragões após vencer o Desafio de Fogo com Spike? ",
+    respostasAceitas: ["ember", "princesa ember"],
+  },
+  {
+    texto:
+      "\nQuantos Pilares da Antiga Equestria plantaram a semente da Árvore da Harmonia? ",
+    respostasAceitas: ["6"],
+  },
+  {
+    texto:
+      "\nQual é o nome da forma sombria em que Sci-Twi se transformou nos Jogos da Amizade? ",
+    respostasAceitas: ["midnight sparkle"],
+  },
+  {
+    texto:
+      "\nQuem assumiu a identidade de Gaia Everfree no Acampamento Everfree? ",
+    respostasAceitas: ["gloriosa daisy", "gloriosa"],
+  },
+  {
+    texto:
+      "\nQual artefato Wallflower Blush usou para apagar as memórias sobre Sunset Shimmer? ",
+    respostasAceitas: [
+      "pedra da memória",
+      "a pedra da memória",
+      "pedra da memoria",
+    ],
+  },
+];
+
+async function jogarQuiz() {
+  const rl = readline.createInterface({ input, output });
+
+  let pontos = 0;
+  let erros = 0;
+
+  try {
+    console.log(
+      "=== QUIZ DE EQUESTRIA (MY LITTLE PONY & EQUESTRIA GIRLS) ==="
+    );
+    const jogador = await rl.question("Digite o nome do jogador(a): ");
+
+    const tempoInicio = performance.now();
+
+    for (const pergunta of perguntas) {
+      const resposta = (await rl.question(pergunta.texto))
+        .trim()
+        .toLowerCase();
+
+      if (pergunta.respostasAceitas.includes(resposta)) {
+        pontos++;
+        console.log("Parabéns, você acertou!");
+      } else {
+        erros++;
+        console.log("Você errou! hahaha");
+      }
+    }
+
+    const tempoFim = performance.now();
+    const tempoTotalSegundos = (tempoFim - tempoInicio) / 1000;
+
+    console.log("\n==========================================");
+    console.log(`CLASSIFICAÇÃO FINAL - JOGADOR: ${jogador}`);
+    console.log(`Acertos: ${pontos} / ${perguntas.length}`);
+    console.log(`Erros: ${erros}`);
+    console.log(`Tempo gasto: ${tempoTotalSegundos.toFixed(2)} segundos`);
+    console.log("==========================================");
+  } finally {
+    rl.close();
+  }
+}
+
+jogarQuiz();
